@@ -19,11 +19,11 @@
 #if defined(__has_embed)
 
 constexpr unsigned char roboto_regular[] = {
-#embed "../fonts/Roboto-Regular.ttf"
+#embed "./fonts/Roboto-Regular.ttf"
 };
 
 constexpr unsigned char roboto_bold[] = {
-#embed "../fonts/Roboto-Bold.ttf"
+#embed "./fonts/Roboto-Bold.ttf"
 };
 
 #endif
@@ -74,7 +74,7 @@ int main() {
                                        sizeof(roboto_bold), 16.0f, &config);
     io.FontDefault = Widgets::g_FontRegular;
 
-#else 
+#else
     // Load the Regular Font (Size 16.0f) first so it becomes the default UI font,
     // followed by the Bold Font (Size 20.0f) for headings and gauges
     std::filesystem::path roboto_regular = "fonts/Roboto-Regular.ttf";
@@ -86,7 +86,6 @@ int main() {
         Widgets::g_FontBold =
             io.Fonts->AddFontFromFileTTF(roboto_bold.string().c_str(), 16.0f, &config);
         io.FontDefault = Widgets::g_FontRegular;
-        
     }
 
 #endif

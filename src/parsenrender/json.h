@@ -35,7 +35,7 @@ protected:
         vector_buffer_container;
     std::array<char, 250> host{}, host_endpoint{};
     std::array<char, 512> auth_buf{};
-    uint64_t port = 8080;
+    uint64_t port = 443;  // keep https as default
     bool use_sse = true;
     bool in_init_phase;
 

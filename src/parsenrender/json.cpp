@@ -164,12 +164,14 @@ uint32_t HttpWindowWrapper::window_count = 0;
 
 HttpWindowWrapper::HttpWindowWrapper() : in_init_phase(true) {
     win_idx = window_count++;
+    std::string auth_bearer_header("Bearer ");
     win_label = std::format("Window - {}", win_idx);
     window.emplace(win_label);
-    const std::string_view default_host = "127.0.0.1";
-    const std::string_view default_ep = "/events";
+    const std::string_view default_host = "https://primetelemetry.dev";
+    const std::string_view default_ep = "/prime/uiDirect/{user_id}";
     std::copy(default_host.begin(), default_host.end(), this->host.begin());
     std::copy(default_ep.begin(), default_ep.end(), this->host_endpoint.begin());
+    std::copy(auth_bearer_header.cbegin(), auth_bearer_header.cend(), this->auth_buf.begin());
     connection.emplace<std::monostate>();
     initFRs();
 }
@@ -517,14 +519,13 @@ void HttpWindowWrapper::renderHeader() {
         ImDrawList* dl = ImGui::GetWindowDrawList();
         const ImVec2 p = ImGui::GetCursorScreenPos();
         const bool is_sse = std::holds_alternative<Sse::SSE>(connection);
-        const ImU32 dot_col =
-            is_sse ? IM_COL32(38, 198, 218, 255) : IM_COL32(102, 187, 106, 255);
+        const ImU32 dot_col = is_sse ? IM_COL32(38, 198, 218, 255) : IM_COL32(102, 187, 106, 255);
         dl->AddCircleFilled(ImVec2(p.x + 6.0f, p.y + 9.0f), 4.5f, dot_col);
         ImGui::Dummy(ImVec2(14.0f, 18.0f));
         ImGui::SameLine(0.0f, 4.0f);
         ImGui::TextColored(
-            is_sse ? ImVec4(0.19f, 0.78f, 0.86f, 1.0f) : ImVec4(0.40f, 0.73f, 0.42f, 1.0f),
-            "%s", is_sse ? "SSE" : "POLL");
+            is_sse ? ImVec4(0.19f, 0.78f, 0.86f, 1.0f) : ImVec4(0.40f, 0.73f, 0.42f, 1.0f), "%s",
+            is_sse ? "SSE" : "POLL");
         ImGui::SameLine(0.0f, 8.0f);
         ImGui::TextDisabled("%s:%llu%s", host.data(), static_cast<unsigned long long>(port),
                             host_endpoint.data());
